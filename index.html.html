@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090910">
+<title>ShadowX — Digital Store</title>
+<style>
+:root{--bg:#090910;--panel:#12121d;--panel2:#191929;--line:#292943;--text:#f4f2ff;--muted:#aaa7c0;--purple:#9b5cff;--cyan:#62e7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#28144b 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:24px}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 28px}.brand{font-weight:900;letter-spacing:2px;font-size:22px}.brand span{color:var(--purple)}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:12px}
+.hero{padding:48px 0 34px;max-width:700px}.eyebrow{color:var(--cyan);letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:800}.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.02;margin:12px 0}.hero h1 span{color:var(--purple)}.hero p{color:var(--muted);max-width:570px}.btn{display:inline-block;border:0;border-radius:12px;padding:12px 17px;background:linear-gradient(100deg,#8744e8,#5633b9);color:white;font-weight:800;text-decoration:none;cursor:pointer}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.section-head h2{margin:0;font-size:24px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card,.panel{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px}.tag{font-size:11px;color:var(--cyan);letter-spacing:1.5px;text-transform:uppercase}.card h3{margin:9px 0 4px;font-size:19px}.price{font-size:26px;font-weight:900;margin:16px 0}.price small{font-size:12px;color:var(--muted);font-weight:500}.card p{color:var(--muted);min-height:48px}.card button{width:100%}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.step{padding:15px;border:1px solid var(--line);border-radius:14px;background:#10101a}.step b{display:block;margin-bottom:4px}.step span{color:var(--muted);font-size:13px}
+form{display:grid;gap:12px}label{font-size:13px;color:#d8d4ed}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#090910;color:var(--text);font:inherit}input[type=file]{padding:9px}small.note{color:var(--muted)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+footer{border-top:1px solid var(--line);margin-top:42px;padding:22px 0;color:var(--muted);font-size:12px}
+#status{color:var(--cyan);min-height:22px}
+@media(max-width:560px){.wrap{padding:17px}.hero{padding:30px 0}.two{grid-template-columns:1fr}.nav{padding-bottom:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav"><div class="brand">SHADOW<span>X</span></div><div class="pill">DIGITAL STORE · PKR</div></header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Digital tools & files</div>
+      <h1>Upgrade your <span>digital setup.</span></h1>
+      <p>Browse the ShadowX catalogue and submit an order request. Every order is checked manually before delivery.</p>
+      <a class="btn" href="#products">Explore products</a>
+    </section>
+
+    <section id="products">
+      <div class="section-head"><h2>Our products</h2><span class="muted">Prices in PKR</span></div>
+      <div class="grid">
+        <article class="card">
+          <div class="tag">iOS bundle</div><h3>iOS Toolkit Bundle</h3>
+          <p>eSign, Filza and Files resources. Only for lawful, compatible uses and devices you are authorized to manage.</p>
+          <div class="price">Rs. 4,500</div>
+          <button class="btn" onclick="choose('iOS Toolkit Bundle — Rs. 4,500')">Order now</button>
+        </article>
+        <article class="card">
+          <div class="tag">Android bundle</div><h3>Android Toolkit Bundle</h3>
+          <p>MT Manager and Files resources for legitimate file management and device administration.</p>
+          <div class="price">Rs. 2,500</div>
+          <button class="btn" onclick="choose('Android Toolkit Bundle — Rs. 2,500')">Order now</button>
+        </article>
+      </div>
+    </section>
+
+    <section style="margin-top:34px">
+      <div class="section-head"><h2>How ordering works</h2></div>
+      <div class="steps">
+        <div class="step"><b>01 · Choose</b><span>Select a product and enter your order details.</span></div>
+        <div class="step"><b>02 · Pay</b><span>Use the verified JazzCash or Digit Plus payment details provided by the store owner.</span></div>
+        <div class="step"><b>03 · Submit proof</b><span>Send your payment reference to the store for manual checking.</span></div>
+        <div class="step"><b>04 · Approval</b><span>Delivery happens only after the payment is verified.</span></div>
+      </div>
+    </section>
+
+    <section id="order" style="margin-top:34px">
+      <div class="section-head"><h2>Place an order</h2><span class="muted">Manual approval</span></div>
+      <div class="panel">
+        <form id="orderForm">
+          <div class="two">
+            <div><label for="product">Selected product</label><select id="product" required><option value="">Choose a product</option><option>iOS Toolkit Bundle — Rs. 4,500</option><option>Android Toolkit Bundle — Rs. 2,500</option></select></div>
+            <div><label for="name">Your name</label><input id="name" required maxlength="80" placeholder="Enter your name"></div>
+          </div>
+          <div class="two">
+            <div><label for="contact">WhatsApp number</label><input id="contact" required inputmode="tel" placeholder="03XX XXXXXXX"></div>
+            <div><label for="payment">Payment method</label><select id="payment" required><option value="">Choose payment method</option><option>JazzCash</option><option>Digit Plus</option></select></div>
+          </div>
+          <div><label for="reference">Payment transaction/reference ID (if paid)</label><input id="reference" placeholder="Enter transaction reference"></div>
+          <div><label for="proof">Payment screenshot (optional at this stage)</label><input id="proof" type="file" accept="image/*"></div>
+          <small class="note">This starter page does not upload or store screenshots. A secure server and private admin dashboard must be connected before collecting payment proofs online.</small>
+          <button class="btn" type="submit">Prepare order request</button>
+          <div id="status" role="status"></div>
+        </form>
+      </div>
+    </section>
+    <section style="margin-top:22px" class="panel">
+      <h3 style="margin-top:0">Payment & support</h3>
+      <p class="muted">JazzCash and Digit Plus are supported. Add your verified business payment numbers and WhatsApp contact before publishing. Never ask customers to share PINs, passwords, or OTPs.</p>
+      <p class="muted"><b>Store owner:</b> replace the contact and payment placeholders in the site settings before launch.</p>
+    </section>
+  </main>
+  <footer>© 2026 ShadowX Digital Store · Orders are subject to manual payment verification.</footer>
+</div>
+<script>
+function choose(value){document.getElementById('product').value=value;document.getElementById('order').scrollIntoView({behavior:'smooth'});}
+document.getElementById('orderForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const product=document.getElementById('product').value;
+ const name=document.getElementById('name').value.trim();
+ const contact=document.getElementById('contact').value.trim();
+ const payment=document.getElementById('payment').value;
+ const reference=document.getElementById('reference').value.trim();
+ const msg=`Order request prepared for ShadowX\nProduct: ${product}\nName: ${name}\nWhatsApp: ${contact}\nPayment method: ${payment}\nReference: ${reference || 'Not provided'}`;
+ document.getElementById('status').textContent='Order details are ready. Connect your verified store WhatsApp number and secure backend to submit this request.';
+ console.log(msg);
+});
+</script>
+</body>
+</html>
